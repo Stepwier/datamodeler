@@ -4,6 +4,32 @@ uid: ReleaseNotes
 
 # What's New
 
+## Version 4.3 (Nov-2026)
+
+- **New**: **Resync from Database** updates a project with changes made directly in the database. In previous versions the database structure could only be imported once, into a new project. Resync reads the current structure of the database through a saved connection, lists the differences, and applies the ones you select to the project. You can resync the whole project or a single table or view. Removals are never selected by default, and you are asked to confirm them before they are applied. Use the new **Resync** button on the **Project** tab of the **Home** ribbon, or the **Resync from Database...** option in the context menu of a table or view. See [Resyncing the Project From the Database](xref:Operations#resyncing-the-project-from-the-database) for more information.
+
+- **New**: Project Explorer lists now have a filter box, and allow selecting multiple items. Type in the filter box to show only the items whose name contains the typed text. Use *Ctrl+Click* and *Shift+Click* to select several items, then delete, open or add them to a diagram in a single operation. The context menu has new **Select All** and **Unselect All** options, and *Ctrl+Del* deletes the selected items.
+
+- **New**: Aurelius export now allows choosing the default Id generator for entities with GUID or string identifiers, using the new **GUID Id Generator** (`Guid`, `SmartGuid` or `None`) and **String Id Generator** (`None`, `Uuid38`, `Uuid36` or `Uuid32`) options, in the **Defaults** group of the Aurelius export dialog. The default values keep the behavior of previous versions, so existing projects generate the same code.
+
+- **Improved**: Aurelius export dialog now has filters on the entity list and on the field list. You can show all, only selected or only unselected items, and filter them by name. **Select All** and **Unselect All** apply to the items shown by the filter, and entities hidden by the filter are still exported if they are selected.
+
+- **Improved**: SQL Server connection settings now have a **Trust server certificate** option, in the **Advanced** tab. Check it to connect to servers that use a self-signed certificate, which ODBC Driver 18 rejects by default. In previous versions you had to type `TrustServerCertificate=yes` in the extra ODBC parameters.
+
+- **Improved**: Import from database wizard has a new **Edit...** button, which allows changing the settings of the selected saved connection without leaving the wizard.
+
+- **Improved**: User Connections dialog now sorts database types and connections by name, and shows in bold the database types that have saved connections.
+
+- **Improved**: Oracle importer now imports column comments as field descriptions.
+
+- **Fixed**: PostgreSQL importer was not importing unique indexes and unique constraints. They are now imported as unique indexes.
+
+- **Fixed**: MySQL importer was importing tables from all databases of the server when no database was set in the connection settings. It now imports only the current database of the connection, and shows an error message when there is no current database.
+
+- **Fixed**: Oracle importer was keeping in field default values the trailing spaces and line breaks that Oracle stores after the default expression. This made comparing a project with the database report default value changes that did not exist.
+
+- **Fixed**: Comparing versions or projects did not generate the script to create a named `NOT NULL` constraint, when a name was given to a `NOT NULL` constraint that had no name before (databases that support named `NOT NULL` constraints, like Firebird).
+
 ## Version 4.2 (Aug-2026)
 
 - **New**: Aurelius export now allows choosing how database columns with no native Pascal equivalent are mapped. In previous versions such columns were always exported as `Variant` properties, which is still the default. You can now choose `string` or `Integer` instead, using the new **Map Non-Native Types As** option, in the **Defaults** group of the Aurelius export dialog.
@@ -14,7 +40,7 @@ uid: ReleaseNotes
 
 - **Improved**: Firebird databases now provide a `Smallint (Identity)` data type, allowing smallint identity columns to be imported and generated.
 
-- **Improved**: SQL Server connection dialog now offers an option to add custom connection ODBS string parameters. You can add, for example, `TrustServerCertificate=yes` to avoid SSL certificate validation errors when connecting to SQL Server.
+- **Improved**: SQL Server connection dialog now offers an option to add custom connection ODBC string parameters. You can add, for example, `TrustServerCertificate=yes` to avoid SSL certificate validation errors when connecting to SQL Server.
 
 - **Improved**: Connection dialogs for all databases now display in correct size. In previous versions some connection dialogs were displayed in a smaller size than expected, making it difficult to read and use.
 

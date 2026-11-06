@@ -77,6 +77,7 @@ right lists projects that have been recently worked on for selection.
 | Generate script | Prompts for information to generate a script to create a database according to the current project.
 | Check           | Checks project information, validating all related data such as table fields and keys. Warnings and other messages are shown on the [Messages](#messages-window) window, on the bottom of the workspace. To enable this window, select *Messages Window* on the Show/Hide tab.
 | Merge           | Compares and allows merging of two different projects into one, by generating an impact script.
+| Resync          | Updates the project structure from a live database, after showing the differences between them. See [Resyncing the Project From the Database](xref:Operations#resyncing-the-project-from-the-database).
 
 **"Create" Tab**
 
@@ -224,6 +225,36 @@ of new objects and removal of selected objects
 
 
 {{#image}}project-explorer.png{{/image}}
+
+
+### Filtering items
+
+Each list in the project explorer has a filter box above it. Type in the
+box to show only the items whose name contains the typed text (case
+insensitive). Press *Esc* to clear the filter, and *Down* or *Enter* to
+move to the list.
+
+
+### Selecting multiple items
+
+You can select several items of a list using *Ctrl+Click* and
+*Shift+Click*. The context menu options *Select All* and *Unselect All*
+select or unselect all the items shown by the filter.
+
+
+With multiple items selected you can:
+
+- *Delete* all of them at once, after a single confirmation that lists
+  them. You can also press *Ctrl+Del*. Read-only items are not deleted.
+
+- *Open* each of them in its own tab.
+
+- Add all the selected tables to the current diagram, using
+  *Add selected tables to diagram*.
+
+
+Options like *Rename*, *Duplicate Table* and *Find in Diagram* apply to
+a single item.
 
 
 

@@ -45,7 +45,10 @@ select an existing connection or a new connection.
 
 If you select **Existing connection**:
 
-1. Choose the *Connection* name from the list and click *Next*.
+1. Choose the *Connection* name from the list and click *Next*. If the
+connection settings must be changed (for example, a different server or
+password), click *Edit...* to edit the selected connection without leaving
+the dialog.
 
 2. The *Data dictionary import* dialog will open, showing a progress bar
 so you can follow the import process. When it\'s finished, the message
@@ -567,7 +570,10 @@ connection or a new connection.
 
 If you select **Existing connection**:
 
-1. Choose the *Connection* name from the list and click *Next*.
+1. Choose the *Connection* name from the list and click *Next*. If the
+connection settings must be changed (for example, a different server or
+password), click *Edit...* to edit the selected connection without leaving
+the dialog.
 
 2. The *Data dictionary import* dialog will open, showing a progress bar
 so you can follow the import process. When it\'s finished, the message
@@ -597,6 +603,67 @@ continue.
 to save the current connection settings for future use. Select the
 checkbox and type the connection name if you wish to do so. Otherwise,
 uncheck the option and click *Finish*.
+
+
+When the project is imported through a saved connection, the project
+remembers it, and uses it later to
+[resync the project from the database](#resyncing-the-project-from-the-database).
+
+
+
+## Resyncing the Project From the Database
+
+After a project is created from a database, the database can still be
+changed directly, for example by migration scripts or by other tools.
+*Resync from Database* reads the current structure of the database and
+updates the project with it. It shows the differences first, so you
+choose which ones are applied to the project.
+
+Resync only changes the project. It never changes the database.
+
+
+To resync the whole project, select *Resync* on the *Project* tab on the
+*Home* ribbon. To resync a single table or view, right-click it on the
+Project Explorer, or right-click a table on a diagram, and select
+*Resync from Database...*.
+
+1. Data Modeler connects to the database using the saved connection
+associated with the project. If the project has no associated connection
+yet, or if it does not exist anymore, the *Select database connection*
+dialog lists the saved connections
+of the same database type as the project. Choose one and click *OK*, or
+click *Manage connections...* to add or edit connections first. The chosen
+connection is saved in the project and used the next time. If the
+connection does not store the password, you will be asked for the user
+name and password.
+
+2. The *Resync structure from database* dialog will open, listing the
+differences between the database and the project in two synchronized
+trees, as in the [Compare projects](#comparing-projects) dialog. Only the
+differences are shown, as *Hide unchanged items* is checked by default.
+In the project tree, each item shows what applying it does to the project:
+*(New)*, *(Update)* or *(Delete)*.
+
+3. All differences are selected to be applied, except the ones that
+remove objects from the project (objects that do not exist in the
+database anymore). Use the middle column to select or unselect the changes
+to apply. Removals must be selected explicitly.
+
+4. Click *Apply* to apply the selected changes to the project. If you
+selected removals, a confirmation dialog shows how many tables, fields
+and other objects will be removed, as removals cannot be undone. If a
+relationship refers to a table that is neither in the project nor
+selected to be created, the relationship is not applied, and a warning
+lists it before applying.
+
+
+If the project and the database have no differences, a message informs
+that the project is in sync with the database.
+
+{{#Note}}
+The database type of the connection must be the same as the database type
+of the project.
+{{/Note}}
 
 
 
