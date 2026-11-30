@@ -116,13 +116,9 @@ begin
 end;
 
 procedure TfmRelationshipEditor.RefreshRelationshipFields;
-var
-  i: integer;
 begin
-  for i := 0 to FSelectedRelationship.FieldLinks.Count - 1 do
-    if FSelectedRelationship.FieldLinks[i].ChildField.GeneratedByRelationship then
-      FSelectedRelationship.FieldLinks[i].ChildField.Free;
-
+  {Destroying the links also destroys the generated child fields, except those
+   still used by other relationships. Do not destroy the fields directly here}
   FSelectedRelationship.FieldLinks.Clear;
   FSelectedRelationship.AutoCreateRelationshipKey(FSelectedRelationship.ParentIndex, true {GlobalDMApp.AutoFieldInRelationship});
 end;
